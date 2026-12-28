@@ -8,14 +8,14 @@
 :root{color-scheme:dark;--bg:#090d1b;--panel:#111a31;--cyan:#55e7ff;--pink:#ff65b8;--purple:#a78bfa;--lime:#b6f36b}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#1c2c52 0%,#0b1021 48%,#070a14 100%);color:#f5f7ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
-.app{width:min(100%,760px)}
+.app{width:min(100%,1180px)}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .brand{font-weight:900;letter-spacing:.18em;font-size:clamp(20px,4vw,30px)}.brand span{color:var(--cyan)}
 .sub{color:#91a0c4;font-size:12px;letter-spacing:.16em}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .stat{background:#111a31cc;border:1px solid #29395d;border-radius:12px;padding:10px;text-align:center}
 .stat small{display:block;color:#8fa0c8;font-size:10px;letter-spacing:.12em}.stat strong{font-size:clamp(17px,3vw,24px);font-variant-numeric:tabular-nums}
-.game{position:relative;height:min(70vh,630px);min-height:420px;background:linear-gradient(180deg,#0c1429,#0b1020);border:1px solid #34466d;border-radius:18px;overflow:hidden;box-shadow:0 20px 70px #0008}
+.game{position:relative;height:min(78vh,780px);min-height:520px;background:linear-gradient(180deg,#0c1429,#0b1020);border:1px solid #34466d;border-radius:18px;overflow:hidden;box-shadow:0 20px 70px #0008}
 .game:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 39px,#ffffff08 40px),radial-gradient(ellipse at 50% 0%,#243d6b66,transparent 65%);pointer-events:none}
 .lanes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);padding:0 8px}
 .lane{position:relative;border-left:1px solid #34466b88;background:linear-gradient(180deg,#18274722,#111a3022)}
@@ -34,11 +34,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .overlay{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#070b18d9;backdrop-filter:blur(8px)}
 .overlay.hidden{display:none}.modal{max-width:430px}.modal h1{font-size:clamp(30px,7vw,48px);line-height:1;margin:0 0 12px;letter-spacing:.04em}.modal h1 span{color:var(--cyan)}.modal p{color:#aab7d7;line-height:1.65}
 button{cursor:pointer;font:inherit}.primary{border:0;border-radius:999px;padding:13px 28px;color:#07101d;background:linear-gradient(90deg,var(--cyan),#9cf5e7);font-weight:900;letter-spacing:.08em;box-shadow:0 8px 30px #55e7ff33}
-.controls{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.play-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:14px;align-items:stretch}.side-panel{background:#111a31cc;border:1px solid #29395d;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}.panel-title{font-size:12px;letter-spacing:.16em;color:#91a0c4;font-weight:900;margin:2px 0 4px}.control-card{background:#0b1225;border:1px solid #29395d;border-radius:12px;padding:12px}.control-card label{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#c8d4f4;font-size:13px;margin-bottom:9px}.control-card input[type=range]{width:100%;accent-color:var(--cyan)}.control-value{color:var(--cyan);font-weight:900;font-variant-numeric:tabular-nums}.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side-actions button{min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.action-icon{font-size:21px}.side-note{color:#8797bb;font-size:11px;line-height:1.6;margin-top:auto}.hint{text-align:center;color:#8797bb;font-size:12px;margin-top:12px}
 .secondary{border:1px solid #34466b;border-radius:999px;padding:9px 16px;color:#c8d4f4;background:#111a31}
 .difficulty{border:1px solid #ff65b8;border-radius:999px;padding:9px 14px;color:#fff;background:#25152d;font:inherit;font-weight:800;outline:none}
 .hint{text-align:center;color:#8797bb;font-size:12px;margin-top:12px}
-@media(max-width:520px){body{padding:10px}.game{min-height:400px;height:66vh}.stats{gap:5px}.stat{padding:8px 3px}.hitline{bottom:82px}.keyrow{bottom:17px}.key{height:50px}}
+@media(max-width:760px){body{padding:10px;align-items:flex-start}.play-layout{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:1fr 1fr}.panel-title,.side-note{grid-column:1/-1}.side-actions{grid-column:1/-1}.game{min-height:460px;height:68vh}}@media(max-width:520px){.stats{gap:5px}.stat{padding:8px 3px}.hitline{bottom:82px}.keyrow{bottom:17px}.key{height:50px}.side-panel{padding:10px;gap:8px}}
 </style>
 </head>
 <body>
@@ -47,6 +47,7 @@ button{cursor:pointer;font:inherit}.primary{border:0;border-radius:999px;padding
 <section class="stats" aria-label="게임 기록">
  <div class="stat"><small>SCORE</small><strong id="score">0</strong></div><div class="stat"><small>COMBO</small><strong id="combo">0</strong></div><div class="stat"><small>ACCURACY</small><strong id="accuracy">100.0%</strong></div><div class="stat"><small>JUDGEMENT</small><strong id="judgement">—</strong></div>
 </section>
+<div class="play-layout">
 <section class="game" id="game" aria-label="리듬 게임 플레이 영역">
  <div class="lanes" id="lanes">
   <div class="lane" data-lane="0"></div><div class="lane" data-lane="1"></div><div class="lane" data-lane="2"></div><div class="lane" data-lane="3"></div>
@@ -56,8 +57,15 @@ button{cursor:pointer;font:inherit}.primary{border:0;border-radius:999px;padding
  <div class="feedback" id="feedback"></div>
  <div class="overlay" id="overlay"><div class="modal"><h1>READY TO<br><span>BEAT?</span></h1><p>노트가 판정선에 도착할 때<br><b>D · F · J · K</b> 키를 눌러 보세요.<br>정확한 타이밍일수록 높은 점수를 얻습니다!</p><button class="primary" id="start">게임 시작</button></div></div>
 </section>
-<div class="controls"><label class="secondary" for="difficulty">난이도 <select class="difficulty" id="difficulty"><option value="normal">NORMAL</option><option value="hard">HARD</option><option value="insane" selected>INSANE ★</option></select></label><button class="secondary" id="pause">Ⅱ 일시정지</button><button class="secondary" id="restart">↻ 다시 시작</button><button class="secondary" id="sound">♪ 사운드 ON</button></div>
-<div class="hint">키보드 D / F / J / K 또는 아래 레인 버튼을 사용하세요.</div>
+<aside class="side-panel" aria-label="게임 조작 패널">
+ <div class="panel-title">GAME CONTROL</div>
+ <div class="control-card"><label for="difficulty">난이도 <span class="control-value">MODE</span></label><select class="difficulty" id="difficulty" style="width:100%"><option value="normal">NORMAL</option><option value="hard">HARD</option><option value="insane" selected>INSANE ★</option></select></div>
+ <div class="control-card"><label for="speed">노트 속도 <span class="control-value" id="speedValue">1.0×</span></label><input id="speed" type="range" min="0.6" max="2" step="0.1" value="1"></div>
+ <div class="side-actions"><button class="secondary" id="pause"><span class="action-icon">Ⅱ</span>일시정지</button><button class="secondary" id="restart"><span class="action-icon">↻</span>다시 시작</button><button class="secondary" id="sound"><span class="action-icon">♫</span>사운드 ON</button><button class="secondary" id="help"><span class="action-icon">ⓘ</span>조작 안내</button></div>
+ <div class="side-note">D · F · J · K 키 또는 레인 버튼으로 플레이하세요.<br>속도를 높이면 노트가 판정선까지 더 빠르게 내려옵니다.</div>
+</aside>
+</div>
+<div class="hint">FOUR BEAT · FIND YOUR RHYTHM</div>
 </main>
 <script>
 (()=>{
@@ -66,8 +74,8 @@ const lanes=[...document.querySelectorAll('.lane')], keys=[...document.querySele
 const keyMap={d:0,f:1,j:2,k:3}, colors=['var(--cyan)','var(--pink)','var(--purple)','var(--lime)'];
 let notes=[],running=false,paused=false,started=false,raf=0,last=0,spawnAt=0,pausedAt=0,score=0,combo=0,maxCombo=0,total=0,earned=0,counts={PERFECT:0,GREAT:0,GOOD:0,MISS:0},soundOn=true,audio=null,feedbackTimer=0;
 const hitY=()=> $('game').clientHeight-97;
-let difficulty='insane',travel=950,beat=270,windowPerfect=28,windowGreat=55,windowGood=90;
-function setDifficulty(value){difficulty=value;const presets={normal:{travel:1550,beat:620,p:55,g:100,good:155},hard:{travel:1150,beat:390,p:38,g:72,good:120},insane:{travel:820,beat:185,p:18,g:35,good:60}};const p=presets[value]||presets.insane;travel=p.travel;beat=p.beat;windowPerfect=p.p;windowGreat=p.g;windowGood=p.good;}
+let difficulty='insane',travel=950,beat=270,windowPerfect=28,windowGreat=55,windowGood=90,speedMultiplier=1;
+function setDifficulty(value){difficulty=value;const presets={normal:{travel:1550,beat:420,p:55,g:100,good:155},hard:{travel:1150,beat:260,p:38,g:72,good:120},insane:{travel:820,beat:115,p:18,g:35,good:60}};const p=presets[value]||presets.insane;travel=p.travel/speedMultiplier;beat=p.beat;windowPerfect=p.p;windowGreat=p.g;windowGood=p.good;}
 function audioReady(){if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC()}if(audio&&audio.state==='suspended')audio.resume()}
 function beep(freq=440,duration=.07){if(!soundOn)return;audioReady();if(!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.07,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}
 function updateStats(){ $('score').textContent=score.toLocaleString();$('combo').textContent=combo;$('accuracy').textContent=(total?earned/total*100:100).toFixed(1)+'%';$('judgement').textContent=Object.values(counts).reduce((a,b)=>a+b,0)}
@@ -76,7 +84,7 @@ function spawn(time,forcedCol){const col=forcedCol===undefined?Math.floor(Math.r
 function reset(){cancelAnimationFrame(raf);notes.forEach(n=>n.el.remove());notes=[];score=combo=maxCombo=total=earned=0;counts={PERFECT:0,GREAT:0,GOOD:0,MISS:0};last=0;spawnAt=performance.now()+700;running=false;paused=false;started=false;$('pause').textContent='Ⅱ 일시정지';$('overlay').classList.remove('hidden');$('overlay').querySelector('h1').innerHTML='READY TO<br><span>BEAT?</span>';$('overlay').querySelector('p').innerHTML='노트가 판정선에 도착할 때<br><b>D · F · J · K</b> 키를 눌러 보세요.<br>정확한 타이밍일수록 높은 점수를 얻습니다!';$('start').textContent='게임 시작';$('start').onclick=start;updateStats();$('feedback').textContent=''}
 function start(){audioReady();$('overlay').classList.add('hidden');running=true;paused=false;started=true;last=performance.now();spawnAt=last+650;raf=requestAnimationFrame(loop)}
 function loop(now){if(!running||paused)return;const dt=now-last;last=now;
- if(now>=spawnAt){spawn(now+travel);if(difficulty==='insane'&&Math.random()<.65){let extra=Math.floor(Math.random()*4);if(extra===notes[notes.length-1]?.col)extra=(extra+1)%4;spawn(now+travel,extra)}else if(difficulty==='hard'&&Math.random()<.18){let extra=(notes[notes.length-1].col+1+Math.floor(Math.random()*3))%4;spawn(now+travel,extra)}spawnAt+=beat*(Math.random()<(difficulty==='insane'?.05:.18)?1.5:1)}
+ if(now>=spawnAt){spawn(now+travel);if(difficulty==='insane'&&Math.random()<.325){let extra=Math.floor(Math.random()*4);if(extra===notes[notes.length-1]?.col)extra=(extra+1)%4;spawn(now+travel,extra)}else if(difficulty==='hard'&&Math.random()<.18){let extra=(notes[notes.length-1].col+1+Math.floor(Math.random()*3))%4;spawn(now+travel,extra)}spawnAt+=beat*(Math.random()<(difficulty==='insane'?.05:.18)?1.35:1)}
  for(let i=notes.length-1;i>=0;i--){const n=notes[i],y=hitY()-(n.time-now)/travel*hitY();n.el.style.transform='translateY('+y+'px)';if(now-n.time>windowGood){miss(n);notes.splice(i,1)}}
  if(now-(startedAt||now)>0){} 
  raf=requestAnimationFrame(loop)}
@@ -94,8 +102,8 @@ document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(keyMap[k]!=
 keys.forEach((el,i)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();press(i)});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>release(i)))});
 function resume(){const shift=performance.now()-pausedAt;notes.forEach(n=>n.time+=shift);spawnAt+=shift;paused=false;running=true;last=performance.now();$('overlay').classList.add('hidden');$('pause').textContent='Ⅱ 일시정지';raf=requestAnimationFrame(loop)}
 function togglePause(){if(!started)return;if(!paused){paused=true;running=false;pausedAt=performance.now();cancelAnimationFrame(raf);$('overlay').classList.remove('hidden');$('overlay').querySelector('h1').innerHTML='PAUSED';$('overlay').querySelector('p').textContent='잠시 쉬어 가세요. 준비되면 계속하기를 누르세요.';$('start').textContent='계속하기';$('start').onclick=resume;$('pause').textContent='▶ 계속하기'}else resume()}
-$('difficulty').addEventListener('change',e=>{setDifficulty(e.target.value);});$('start').onclick=start;$('pause').onclick=()=>{if(paused)resume();else togglePause()};$('restart').onclick=reset;$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♪ 사운드 ON':'♪ 사운드 OFF';if(soundOn)beep(660)};
-setDifficulty($('difficulty').value);reset();
+$('difficulty').addEventListener('change',e=>{setDifficulty(e.target.value);});$('speed').addEventListener('input',e=>{speedMultiplier=Number(e.target.value);$('speedValue').textContent=speedMultiplier.toFixed(1)+'×';setDifficulty(difficulty);});$('help').onclick=()=>{say('D · F · J · K', 'great');};$('start').onclick=start;$('pause').onclick=()=>{if(paused)resume();else togglePause()};$('restart').onclick=reset;$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♪ 사운드 ON':'♪ 사운드 OFF';if(soundOn)beep(660)};
+setDifficulty($('difficulty').value);$('speedValue').textContent=speedMultiplier.toFixed(1)+'×';reset();
 })();
 </script>
 </body>
